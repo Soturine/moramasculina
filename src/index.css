@@ -1,0 +1,13 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root { --ink:#0f0f0f; --graphite:#262626; --sand:#d4c5b9; --paper:#f7f5f0; --line:#3a3a3a; --radius:0px; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin:0; background:var(--ink); color:var(--paper); font-family:'DM Sans', sans-serif; -webkit-font-smoothing:antialiased; }
+button, a, input, select { font:inherit; }
+button, a { transition: color .25s ease, background-color .25s ease, border-color .25s ease, transform .25s ease, opacity .25s ease; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline:2px solid var(--sand); outline-offset:3px; }
+::selection { background:var(--sand); color:var(--ink); }
+.font-serif { font-family:'Playfair Display', serif; }

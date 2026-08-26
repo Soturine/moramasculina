@@ -1,0 +1,74 @@
+[
+  {
+    "file": "public/images/hero-masculino.avif",
+    "original_url": "https://images.unsplash.com/photo-1772529406481-9478ab97e3d7?auto=format&fit=crop&w=1800&q=85",
+    "mime_type": "image/avif",
+    "bytes": 759730,
+    "sha256": "afeeb3e535d753e9d9ca4c0e084351c8f567c22f1986d23ee6d6245b2cfd3282",
+    "note": "Imagem editorial/demonstrativa recuperada do preview; substituir por foto real da loja/produto antes da publicação final."
+  },
+  {
+    "file": "public/images/produto-camisa-editorial-01.avif",
+    "original_url": "https://images.unsplash.com/photo-1613053342567-924891457d16?auto=format&fit=crop&w=900&q=85",
+    "mime_type": "image/avif",
+    "bytes": 201324,
+    "sha256": "38ee066c3b2b4f5de989a9e37e21f74642349835ceaa65e9a74ea45193312b4f",
+    "note": "Imagem editorial/demonstrativa recuperada do preview; substituir por foto real da loja/produto antes da publicação final."
+  },
+  {
+    "file": "public/images/produto-camiseta-editorial-01.avif",
+    "original_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85",
+    "mime_type": "image/avif",
+    "bytes": 26408,
+    "sha256": "815b9503efe96f4c354a7a8264a8fac80c14313a024320f6b4e64488b95d0138",
+    "note": "Imagem editorial/demonstrativa recuperada do preview; substituir por foto real da loja/produto antes da publicação final."
+  },
+  {
+    "file": "public/images/produto-calca-editorial-01.avif",
+    "original_url": "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=900&q=85",
+    "mime_type": "image/avif",
+    "bytes": 68471,
+    "sha256": "e340a6bb942d59602083db7b7ccbabf69d21db3f7fa83b40049808bea96828c7",
+    "note": "Imagem editorial/demonstrativa recuperada do preview; substituir por foto real da loja/produto antes da publicação final."
+  },
+  {
+    "file": "public/images/produto-jaqueta-editorial-01.avif",
+    "original_url": "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=85",
+    "mime_type": "image/avif",
+    "bytes": 150043,
+    "sha256": "d41d0fe88b50d16f802f470ab60b95dfcad3b0d964af4129f3b41513f62ef28f",
+    "note": "Imagem editorial/demonstrativa recuperada do preview; substituir por foto real da loja/produto antes da publicação final."
+  },
+  {
+    "file": "public/images/look-casual.avif",
+    "original_url": "https://images.pexels.com/photos/5582090/pexels-photo-5582090.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "mime_type": "image/avif",
+    "bytes": 106632,
+    "sha256": "867c74360f2bfee426ba8d7fa59f62c38a60d820b40bc200045d65b3279fe425",
+    "note": "Imagem editorial/demonstrativa recuperada do preview; substituir por foto real da loja/produto antes da publicação final."
+  },
+  {
+    "file": "public/images/look-noite.avif",
+    "original_url": "https://images.pexels.com/photos/6764950/pexels-photo-6764950.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "mime_type": "image/avif",
+    "bytes": 67265,
+    "sha256": "7ebb6eaf5ed612953fd6b2aa9162afc6e54de4b7f1dcc6234af3880cc8babba2",
+    "note": "Imagem editorial/demonstrativa recuperada do preview; substituir por foto real da loja/produto antes da publicação final."
+  },
+  {
+    "file": "public/images/look-fim-de-semana.avif",
+    "original_url": "https://images.pexels.com/photos/15661618/pexels-photo-15661618.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "mime_type": "image/avif",
+    "bytes": 169724,
+    "sha256": "cb9afa4bd3426687e12ca0648cec7c4660c83e89b5467883a50fb16459f5b07a",
+    "note": "Imagem editorial/demonstrativa recuperada do preview; substituir por foto real da loja/produto antes da publicação final."
+  },
+  {
+    "file": "public/images/sobre-editorial.avif",
+    "original_url": "https://images.pexels.com/photos/30947677/pexels-photo-30947677.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "mime_type": "image/avif",
+    "bytes": 156149,
+    "sha256": "d0dfc01b0f4a180bc3bfb7a102de9d5d3d1f449ced668924bf99925fae938976",
+    "note": "Imagem editorial/demonstrativa recuperada do preview; substituir por foto real da loja/produto antes da publicação final."
+  }
+]
