@@ -20,3 +20,7 @@ Before material discovery, development, audit, correction or promotion inspect a
 ## Research leads (recheck at adoption)
 - https://www.w3.org/WAI/test-evaluate/
 - https://csrc.nist.gov/Projects/ssdf
+
+## Storefront evidence and proportional review (NOT_RUN)
+
+Locate the current page, catalogue source and asset provenance before proposing changes. A fictional product entry with approved placeholder image and contact link should be navigable on mobile/desktop, preserve displayed facts, and not invent stock, price or checkout. Compare valid alternate layout by task completion, keyboard focus and readable labels; broken link/image and misleading unavailable item are negative controls. Use owner-approved assets only, record revision/browser/observed link destination, and keep deployment and actual customer communications out of this PR. [W3C WAI](https://www.w3.org/WAI/test-evaluate/).
