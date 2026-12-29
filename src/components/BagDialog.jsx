@@ -7,7 +7,6 @@ import { Link } from '../lib/router';
 import { Dialog, DialogTitle } from './Dialog';
 import { Photo } from './Photo';
 
-const NAMES = Object.fromEntries(products.map((p) => [p.slug, p.name]));
 const DELIVERY = [
   ['retirar', 'Busco na loja'],
   ['entrega', 'Quero entrega'],
@@ -16,6 +15,7 @@ const DELIVERY = [
 function Line({ item, onRemove }) {
   const { change } = useBag();
   const product = findProduct(item.slug);
+  if (!product) return null;
   const step = 'grid h-11 w-11 place-items-center hover:bg-ceu disabled:opacity-35';
   return (
     <li className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-4 border-b border-linha py-4">
@@ -110,7 +110,7 @@ export function BagDialog() {
                   </label>
                 ))}
               </fieldset>
-              <a href={whatsappUrl(bagMessage(items, NAMES, delivery))} target="_blank" rel="noopener noreferrer" onClick={() => setSent(true)} className="botao botao-whats w-full">
+              <a href={whatsappUrl(bagMessage(items, Object.fromEntries(products.map((p) => [p.slug, p.name])), delivery))} target="_blank" rel="noopener noreferrer" onClick={() => setSent(true)} className="botao botao-whats w-full">
                 Mandar para a loja no WhatsApp
               </a>
               {sent ? (

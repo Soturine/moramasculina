@@ -1,3 +1,5 @@
+import { fetchPieces, toProducts } from './moraCatalog.js';
+
 /** Tudo o que muda na loja fica aqui: contato, textos e peças. */
 export const business = {
   name: 'Mora Modas Masculina',
@@ -50,7 +52,7 @@ export const categories = [
  * - `focus`: parte da foto que não pode ser cortada; `zoom` aproxima dela.
  * - `layer`: onde a peça entra em "Monte o kit" (cima, baixo ou fim).
  */
-export const products = [
+const examples = [
   { slug: 'camisa-azul-folhagem', name: 'Camisa azul de folhagem', category: 'camisas', layer: 'cima', photo: 'camisa-azul-folhagem.webp', alt: 'Camisa azul de manga curta com folhas brancas e laranja', focus: '50% 42%', price: null, new: true, featured: true },
   { slug: 'camiseta-vermelha', name: 'Camiseta vermelha', category: 'camisetas', layer: 'cima', photo: 'camiseta-vermelha.webp', alt: 'Camiseta vermelha lisa no manequim', focus: '45% 30%', price: null, new: false, featured: false },
   { slug: 'moletom-vinho', name: 'Moletom vinho com capuz', category: 'moletons', layer: 'cima', photo: 'moletom-vinho.webp', alt: 'Moletom vinho com capuz e bolso canguru', focus: '55% 62%', price: null, new: true, featured: true },
@@ -70,13 +72,40 @@ export const products = [
 ];
 
 const base = (import.meta.env?.BASE_URL ?? '/').replace(/\/$/, '');
-export const imageUrl = (file) => `${base}/images/${file}`;
-export const categoryOf = (product) => categories.find((c) => c.id === product.category);
-export const usedCategories = categories.filter((c) => products.some((p) => p.category === c.id));
+/** Endereço da vitrine da loja no Mora Core. Vazio, o site mostra os exemplos. */
+const MORA_URL = (import.meta.env?.VITE_MORA_URL ?? '').trim();
+export const connected = MORA_URL !== '';
+
+/** Trocados por inteiro quando o estoque responde: quem usa lê na hora de desenhar. */
+export let products = connected ? [] : examples;
+export let usedCategories = categories.filter((c) => products.some((p) => p.category === c.id));
+/** O estoque não respondeu. Peça de exemplo nunca entra no lugar. */
+export let stockDown = false;
+
+export async function loadCatalog() {
+  if (!connected) return;
+  try {
+    const read = toProducts(await fetchPieces(MORA_URL), MORA_URL.replace(/\/+$/, ''));
+    products = read.products;
+    usedCategories = read.categories;
+    stockDown = false;
+  } catch (error) {
+    console.error(error);
+    stockDown = products.length === 0; // já tinha lido antes: continua com o que sabe
+  }
+}
+
+export const stockNote = connected
+  ? 'Preços e tamanhos do estoque da loja. Outra pessoa pode levar antes: a loja confirma e separa pelo WhatsApp.'
+  : 'Site em demonstração: as peças são exemplos. A loja confirma o que tem pelo WhatsApp.';
+export const imageUrl = (file) => (/^https?:/.test(file) ? file : `${base}/images/${file}`);
+export const categoryOf = (product) => usedCategories.find((c) => c.id === product.category);
+/** Com o estoque ligado, são as opções que existem; sem ele, os tamanhos que a pessoa pode dizer. */
+export const sizesOf = (product) => product.sizes ?? categoryOf(product).sizes;
 export const findProduct = (slug) => products.find((p) => p.slug === slug);
 export const priceLabel = (product) =>
   product.price == null
     ? 'Consulte o valor'
-    : product.price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    : `${product.priceVaries ? 'A partir de ' : ''}${product.price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}`;
 export const whatsappUrl = (message) =>
   `https://wa.me/${business.whatsapp}?text=${encodeURIComponent(message)}`;

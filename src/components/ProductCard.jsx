@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { Plus } from 'lucide-react';
-import { categoryOf, priceLabel } from '../data/storeData';
+import { priceLabel, sizesOf } from '../data/storeData';
 import { useBag } from '../lib/bag-context';
 import { carryPhoto, flyToBag } from '../lib/motion.js';
 import { Link } from '../lib/router';
@@ -11,7 +11,7 @@ export function ProductCard({ product, as: Title = 'h3' }) {
   const photo = useRef(null);
   const [choosing, setChoosing] = useState(false);
   const { add } = useBag();
-  const asks = categoryOf(product).sizes.length > 0;
+  const asks = sizesOf(product).length > 0;
 
   const put = () => {
     if (asks) {

@@ -1,6 +1,6 @@
 import React from 'react';
 import { X } from 'lucide-react';
-import { categoryOf, products, usedCategories, whatsappUrl } from '../data/storeData';
+import { categoryOf, products, stockDown, stockNote, usedCategories, whatsappUrl } from '../data/storeData';
 import { matches } from '../lib/search.js';
 import { useRouter } from '../lib/router';
 import { ProductCard } from '../components/ProductCard';
@@ -61,7 +61,7 @@ export function ProductsPage({ onlyNew = false }) {
         </>
       ) : (
         <div className="max-w-xl py-12">
-          <h2 className="text-3xl md:text-4xl">Não está no site, mas pode estar na loja</h2>
+          <h2 className="text-3xl md:text-4xl">{stockDown ? 'As peças não carregaram agora. A loja mostra pelo WhatsApp.' : 'Não está no site, mas pode estar na loja'}</h2>
           <a
             href={whatsappUrl(`Olá! Procurei ${words ? `“${words}”` : 'uma peça'} no site da Mora Modas Masculina e não achei. Vocês têm na loja?`)}
             target="_blank"
@@ -73,7 +73,7 @@ export function ProductsPage({ onlyNew = false }) {
         </div>
       )}
       <p className="mt-14 max-w-2xl text-[0.9375rem] text-cinza">
-        Site em demonstração: as peças são exemplos. A loja confirma o que tem pelo WhatsApp.
+        {stockNote}
       </p>
     </div>
   );

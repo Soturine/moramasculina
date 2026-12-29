@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { business, findProduct } from './data/storeData';
+import { business, findProduct, stockDown } from './data/storeData';
 import { useRouter } from './lib/router';
 import { calmMotion } from './lib/motion.js';
 import { Header } from './components/Header';
@@ -7,6 +7,7 @@ import { Logo } from './components/Logo';
 import { Footer } from './components/Footer';
 import { BagDialog } from './components/BagDialog';
 import { Notice } from './components/Notice';
+import { NoPieces } from './components/NoPieces';
 import { HomePage } from './pages/HomePage';
 import { ProductsPage } from './pages/ProductsPage';
 import { ProductPage } from './pages/ProductPage';
@@ -34,7 +35,9 @@ const DESCRIPTION =
 function findPage(path) {
   if (path.startsWith('/produto/')) {
     const product = findProduct(path.split('/').pop());
-    return product ? [ProductPage, product.name, { product }] : [NotFoundPage, 'Peça não encontrada'];
+    if (product) return [ProductPage, product.name, { product }];
+    // Sem resposta do estoque não dá para dizer que a peça saiu do site.
+    return stockDown ? [NoPieces, 'Peça', { as: 'h1' }] : [NotFoundPage, 'Peça não encontrada'];
   }
   return PAGES[path] ?? [NotFoundPage, 'Página não encontrada'];
 }
