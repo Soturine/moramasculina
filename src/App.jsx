@@ -66,12 +66,11 @@ export function App() {
   useEffect(() => {
     document.title = title ? `${title} | ${business.name}` : `${business.name} | Moda masculina em Jacareí`;
     document.querySelector('meta[name="description"]').content = title ? `${title}. ${DESCRIPTION}` : DESCRIPTION;
-    let robots = document.querySelector('meta[name="robots"]');
+    const robots = document.querySelector('meta[data-nao-achou]');
     if (missing && !robots) {
-      robots = document.createElement('meta');
-      robots.name = 'robots';
-      robots.content = 'noindex';
-      document.head.append(robots);
+      const meta = Object.assign(document.createElement('meta'), { name: 'robots', content: 'noindex' });
+      meta.dataset.naoAchou = '';
+      document.head.append(meta);
     }
     if (!missing) robots?.remove();
   }, [title, missing]);

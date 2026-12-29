@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "pagina": "node scripts/pagina.mjs",
     "test": "node --test src/lib/*.test.js"
   },
   "dependencies": {

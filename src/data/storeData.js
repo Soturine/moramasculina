@@ -65,6 +65,7 @@ export const products = [
   { slug: 'calca-jeans-escura', name: 'Calça jeans escura', category: 'calcas', layer: 'baixo', photo: 'produto-calca-editorial-01.avif', alt: 'Calça jeans escura estendida', focus: '50% 20%', price: null, new: false, featured: false, sample: true },
   { slug: 'camiseta-estampa-tropical', name: 'Camiseta preta estampada', category: 'camisetas', layer: 'cima', photo: 'camiseta-estampa-tropical.webp', alt: 'Camiseta preta com estampa tropical no peito', focus: '45% 30%', price: null, new: false, featured: false },
   { slug: 'bolsa-transversal', name: 'Bolsa transversal', category: 'acessorios', layer: 'fim', photo: 'bolsa-transversal.webp', alt: 'Bolsa transversal cinza sobre camiseta vermelha', focus: '40% 40%', price: null, new: true, featured: false },
+  { slug: 'bone', name: 'Boné', category: 'acessorios', layer: 'fim', photo: 'bones.webp', alt: 'Prateleiras com bonés de várias cores', focus: '50% 45%', price: null, new: true, featured: false },
   { slug: 'chinelo', name: 'Chinelo de dedo', category: 'acessorios', layer: 'fim', photo: 'chinelos.webp', alt: 'Chinelos de várias cores pendurados', focus: '60% 25%', price: null, new: false, featured: false },
 ];
 

@@ -6,10 +6,9 @@ export function StorePage() {
   return (
     <>
       <VisitStore as="h1" />
-      <img src={imageUrl('fachada.webp')} alt="Fachada da loja, com a placa azul, o toldo cinza e o número 508" className="max-h-[80svh] w-full object-cover object-[50%_30%] lg:hidden" />
       <section className="pagina grid gap-12 py-16 md:py-24 lg:grid-cols-[1fr_1.2fr] lg:items-center lg:gap-20">
         <figure>
-          <img src={imageUrl('interior.webp')} alt="Dentro da loja: letreiro MORA na parede preta e arara de bermudas estampadas" loading="lazy" className="aspect-[4/5] w-full object-cover" />
+          <img src={imageUrl('fachada.webp')} alt="Fachada da loja acesa no fim da tarde, com a placa Mora Modas Masculina e manequins na porta" loading="lazy" className="aspect-[3/4] w-full object-cover" />
         </figure>
         <div>
           <h2 className="text-4xl md:text-6xl">Muito mais que roupa</h2>
@@ -26,6 +25,12 @@ export function StorePage() {
           </a>
         </div>
       </section>
+      <img
+        src={imageUrl('interior.webp')}
+        alt="Parede de bonés, relógios, bolsas e chinelos"
+        loading="lazy"
+        className="h-[70svh] w-full object-cover object-[50%_35%] md:hidden"
+      />
     </>
   );
 }

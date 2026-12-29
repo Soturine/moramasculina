@@ -2,16 +2,17 @@
 
 ## Da loja
 
-Vêm da ficha pública da Mora Modas Masculina no Google Maps, recortadas para o
+`loja`, `fachada`, `interior` e `bones` foram tiradas pelo responsável pelo
+site em 29/12/2026. As outras vêm da ficha pública da Mora Modas Masculina no Google Maps, recortadas para o
 site. Antes de publicar de vez, confirme que quem fotografou autoriza o uso e
 prefira o arquivo original, que tem mais qualidade.
 
 | Arquivo | Nome na ficha | Data |
 |---|---|---|
-| loja, fachada, camisa-azul-folhagem, polo-off-white, bermuda-bege | Rafael Souza | jan. 2024 |
+| camisa-azul-folhagem, polo-off-white, bermuda-bege | Rafael Souza | jan. 2024 |
 | chinelos | Rafael Souza | jan. 2024 |
 | moletom-vinho, calca-destroyed-cinza (quadro do vídeo) | Rafael Souza | nov. 2025 |
-| interior, samba-cancao-estampada, calca-cargo-preta | Rafael Souza | nov. 2025 |
+| samba-cancao-estampada, calca-cargo-preta | Rafael Souza | nov. 2025 |
 | bermuda-jeans, camiseta-estampa-tropical, camiseta-vermelha, bolsa-transversal | sem nome | mar. 2023 |
 
 Ficaram de fora a foto em que aparece uma pessoa e os trechos com preço escrito

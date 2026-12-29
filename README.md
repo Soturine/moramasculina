@@ -1,5 +1,33 @@
 # Mora Modas Masculina
 
+**[Abrir o site de demonstração](https://soturine.github.io/moramasculina/)**
+
+![Passeio pelo site no computador](docs/imagens/computador.gif)
+
+<table>
+  <tr>
+    <td><img src="docs/imagens/celular.gif" width="230" alt="Passeio pelo site no celular"></td>
+    <td><img src="docs/imagens/celular-inicio.jpg" width="230" alt="Início, no celular"></td>
+    <td><img src="docs/imagens/celular-peca.jpg" width="230" alt="Uma peça, no celular"></td>
+    <td><img src="docs/imagens/celular-kit.jpg" width="230" alt="Monte o kit, no celular"></td>
+  </tr>
+</table>
+
+<details>
+<summary>Mais telas no computador</summary>
+
+![Início](docs/imagens/computador-inicio.jpg)
+
+![Todas as peças](docs/imagens/computador-pecas.jpg)
+
+![Monte o kit](docs/imagens/computador-kit.jpg)
+
+![A loja](docs/imagens/computador-loja.jpg)
+
+</details>
+
+> Demonstração: peças e parte das fotos são exemplos. O botão do WhatsApp abre uma conversa de verdade com a loja.
+
 Site da loja: a pessoa escolhe as peças, diz o tamanho e manda a lista pronta
 para o WhatsApp da loja. Não há pagamento no site.
 
@@ -30,7 +58,10 @@ As peças de hoje são exemplos. A origem de cada foto está em
 
 ## Publicar
 
-O servidor precisa devolver `index.html` para qualquer endereço do site, porque
+`npm run pagina` monta a demonstração do GitHub Pages em `pagina/`. O conteúdo
+dessa pasta vai para a branch `pagina`. Ela pede para não aparecer no Google.
+
+Em outro lugar: O servidor precisa devolver `index.html` para qualquer endereço do site, porque
 cada peça tem o seu. Na Netlify: arquivo `_redirects` com
 `/* /index.html 200`. Na Vercel: `rewrites` para `/index.html`.
 

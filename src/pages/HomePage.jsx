@@ -35,11 +35,11 @@ function Hero() {
         </div>
         <img
           src={imageUrl('loja.webp')}
-          alt="A loja aberta: camisas estampadas na arara do meio, manequins dos lados e o letreiro MORA na parede preta do fundo"
-          width="1800"
-          height="1536"
+          alt="Dentro da loja: araras de camisetas e camisas dos dois lados e o letreiro MORA na parede preta do fundo"
+          width="720"
+          height="880"
           fetchPriority="high"
-          className="h-[23rem] w-full object-cover sm:h-[32rem] lg:h-[calc(100svh-5rem)] lg:max-h-[56rem] lg:min-h-[38rem]"
+          className="h-[23rem] w-full object-cover object-[50%_38%] sm:h-[32rem] lg:h-[calc(100svh-5rem)] lg:max-h-[56rem] lg:min-h-[38rem]"
         />
       </div>
     </section>
