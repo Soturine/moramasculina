@@ -1,27 +1,44 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
-import { findProduct } from '../data/storeData';
+import { connected, findProduct, sizesOf } from '../data/storeData';
 import { addItems, countItems, readBag, setQuantity } from './bag.js';
 
 const KEY = 'mora-masculina-sacola';
 const BagContext = createContext(null);
-const stored = () => {
+const raw = () => {
   try {
-    // Peça que saiu do site sai da sacola também.
-    return readBag(localStorage.getItem(KEY)).filter((item) => findProduct(item.slug));
+    return readBag(localStorage.getItem(KEY));
   } catch {
     return [];
   }
+};
+/** Peça que saiu do site, ou tamanho que acabou, sai da sacola também. */
+const still = (item) => {
+  const product = findProduct(item.slug);
+  return product && (!connected || !item.size || item.size === '?' || sizesOf(product).includes(item.size));
+};
+const stored = () => raw().filter(still);
+const sold = () => {
+  const gone = connected ? raw().filter((item) => findProduct(item.slug) && !still(item)).length : 0;
+  return gone ? 'Um tamanho que estava na sua sacola acabou na loja.' : '';
 };
 
 export function BagProvider({ children }) {
   const [items, setItems] = useState(stored);
   const [open, setOpen] = useState(false);
-  const [notice, setNotice] = useState('');
+  const [notice, setNotice] = useState(sold);
 
   useEffect(() => {
     const onStorage = (event) => event.key === KEY && setItems(stored());
+    const onStock = () => {
+      setItems(stored());
+      setNotice(sold());
+    };
     window.addEventListener('storage', onStorage);
-    return () => window.removeEventListener('storage', onStorage);
+    window.addEventListener('mora-estoque', onStock);
+    return () => {
+      window.removeEventListener('storage', onStorage);
+      window.removeEventListener('mora-estoque', onStock);
+    };
   }, []);
 
   useEffect(() => {

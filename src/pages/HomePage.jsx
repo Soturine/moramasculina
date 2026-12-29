@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { business, imageUrl, products, usedCategories } from '../data/storeData';
+import { business, connected, imageUrl, products, usedCategories } from '../data/storeData';
 import { Link } from '../lib/router';
-import { KitBuilder } from '../components/KitBuilder';
+import { canBuildKit, KitBuilder } from '../components/KitBuilder';
+import { NoPieces } from '../components/NoPieces';
 import { Photo } from '../components/Photo';
 import { OpenNow } from '../components/OpenNow';
 import { ProductCard } from '../components/ProductCard';
@@ -86,28 +87,40 @@ const STEPS = [
   ['Busque', 'A loja confirma o valor e separa para você.'],
 ];
 
+function Shelf({ title, items, link, to }) {
+  if (!items.length) return null;
+  return (
+    <section className="pagina py-16 md:py-24">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <h2 className="text-4xl md:text-6xl">{title}</h2>
+        <Link to={to} className="elo font-semibold underline">
+          {link}
+        </Link>
+      </div>
+      <ul className="mt-10 grid grid-cols-2 gap-x-3 gap-y-10 md:gap-x-5 lg:grid-cols-4">
+        {items.slice(0, 4).map((product) => (
+          <li key={product.slug}>
+            <ProductCard product={product} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 export function HomePage() {
   const featured = products.filter((p) => p.featured);
+  // Novidade e mais vendida só existem com o estoque ligado: o Mora conta, ninguém escolhe.
+  const arrivals = connected ? products.filter((p) => p.new) : [];
+  const best = connected ? products.filter((p) => p.bestSeller) : [];
   return (
     <>
       <Hero />
-      <Categories />
-      <KitBuilder />
-      <section className="pagina py-16 md:py-24">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 className="text-4xl md:text-6xl">Para começar</h2>
-          <Link to="/masculino" className="elo font-semibold underline">
-            Ver todas as peças
-          </Link>
-        </div>
-        <ul className="mt-10 grid grid-cols-2 gap-x-3 gap-y-10 md:gap-x-5 lg:grid-cols-4">
-          {featured.map((product) => (
-            <li key={product.slug}>
-              <ProductCard product={product} />
-            </li>
-          ))}
-        </ul>
-      </section>
+      <Shelf title="Acabou de chegar" items={arrivals} link="Ver as novidades" to="/novidades" />
+      {products.length ? <Categories /> : <NoPieces />}
+      {canBuildKit() ? <KitBuilder /> : null}
+      <Shelf title="Os mais vendidos" items={best} link="Ver todas as peças" to="/masculino" />
+      <Shelf title="Para começar" items={featured} link="Ver todas as peças" to="/masculino" />
       <section className="bg-marinho text-white">
         <div className="pagina grid gap-14 py-16 md:py-24 lg:grid-cols-2 lg:gap-20">
           <div>

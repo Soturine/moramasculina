@@ -8,7 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "pagina": "node scripts/pagina.mjs",
-    "test": "node --test src/lib/*.test.js"
+    "test": "node --test src/lib/*.test.js src/data/*.test.js"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

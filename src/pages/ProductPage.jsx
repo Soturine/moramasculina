@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
-import { categoryOf, priceLabel, products, whatsappUrl } from '../data/storeData';
+import { categoryOf, connected, priceLabel, products, sizesOf, stockNote, whatsappUrl } from '../data/storeData';
 import { useBag } from '../lib/bag-context';
 import { flyToBag } from '../lib/motion.js';
 import { Link } from '../lib/router';
@@ -25,7 +25,8 @@ export function ProductPage({ product }) {
   const [size, setSize] = useState('');
   const [tries, setTries] = useState(0);
   const category = categoryOf(product);
-  const asks = category.sizes.length > 0;
+  const sizes = sizesOf(product);
+  const asks = sizes.length > 0;
 
   const put = () => {
     if (asks && !size) {
@@ -50,8 +51,8 @@ export function ProductPage({ product }) {
           {product.description ? <p className="mt-5 max-w-md">{product.description}</p> : null}
           {asks ? (
             <div className="mt-8">
-              <SizeChoice key={tries} legend="Qual é o seu tamanho?" sizes={category.sizes} value={size} onChange={setSize} wrong={tries > 0 && !size} />
-              <p className="mt-3 text-[0.9375rem] text-cinza">A loja confirma se tem no seu tamanho.</p>
+              <SizeChoice key={tries} legend="Qual é o seu tamanho?" sizes={sizes} value={size} onChange={setSize} wrong={tries > 0 && !size} />
+              <p className="mt-3 text-[0.9375rem] text-cinza">{connected ? 'Aparece só o que há na loja agora.' : 'A loja confirma se tem no seu tamanho.'}</p>
             </div>
           ) : null}
           <div className="mt-8 grid max-w-md gap-3">
@@ -67,7 +68,7 @@ export function ProductPage({ product }) {
               Perguntar sobre esta peça
             </a>
           </div>
-          <p className="mt-8 max-w-md text-[0.9375rem] text-cinza">{product.sample ? 'Foto ilustrativa de banco de imagens. ' : ''}Site em demonstração: a loja confirma se ainda tem a peça.</p>
+          <p className="mt-8 max-w-md text-[0.9375rem] text-cinza">{product.sample ? 'Foto ilustrativa de banco de imagens. ' : ''}{connected ? stockNote : 'Site em demonstração: a loja confirma se ainda tem a peça.'}</p>
         </div>
       </div>
       <section className="pagina py-16 md:py-24">

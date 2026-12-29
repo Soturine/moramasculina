@@ -36,13 +36,44 @@ para o WhatsApp da loja. Não há pagamento no site.
 ```bash
 npm install
 npm run dev      # abre o site no computador
-npm test         # confere sacola, busca e horário
+npm test         # confere sacola, busca, horário e leitura do estoque
 npm run build    # gera a versão para publicar em dist/
 ```
 
-## O que a loja muda
+## De onde vêm as peças
 
-Tudo fica em `src/data/storeData.js`.
+O site tem dois modos, e a escolha é uma variável só.
+
+| `VITE_MORA_URL` | O que aparece |
+|---|---|
+| Vazia, como hoje | As peças de exemplo de `src/data/storeData.js` |
+| Endereço da vitrine da loja no Mora Core | As peças do estoque da loja |
+
+Para ligar, copie `.env.example` para `.env.local`, preencha o endereço e rode
+de novo. O endereço é público, não é senha.
+
+O que muda na tela:
+
+- Só aparece peça publicada no Mora, com foto aprovada e com pelo menos uma opção no estoque da loja.
+- Só dá para escolher tamanho e cor que existem agora. Vendeu a última, no balcão ou no site, a peça some; entrou mais, ela volta.
+- Preço, foto principal, "novo" e "mais vendidas" vêm do Mora. O site não calcula nada e não recebe a quantidade em estoque.
+- Se o Mora não responder, o site avisa e mostra o WhatsApp. **Peça de exemplo nunca entra no lugar.**
+
+A leitura pode ter até cerca de dois minutos. Por isso a loja ainda confirma pelo WhatsApp antes de separar: a sacola não reserva peça.
+
+**Monte o kit.** Com o estoque ligado, o lugar da peça vem do nome da categoria:
+camisas, camisetas, polos, moletons e jaquetas em cima; calças, bermudas e shorts
+embaixo; acessórios e calçados no fim. Categoria com outro nome aparece na
+vitrine, mas não no kit. A lista fica em `src/data/moraCatalog.js`.
+
+**Situação.** A ligação foi testada no computador, com um Mora de teste e estoque
+inventado. Para funcionar na internet, o Mora precisa estar em um servidor com
+endereço próprio, o que ainda não existe. Até lá, o site publicado mostra os
+exemplos.
+
+## O que a loja muda sem o estoque ligado
+
+Tudo fica em `src/data/storeData.js`. Horário e contato valem nos dois modos.
 
 - **Peça:** copie uma linha de `products`, troque nome, categoria, foto e
   descrição da foto. Preço em reais, ou `null` para "Consulte o valor".
@@ -61,79 +92,11 @@ As peças de hoje são exemplos. A origem de cada foto está em
 `npm run pagina` monta a demonstração do GitHub Pages em `pagina/`. O conteúdo
 dessa pasta vai para a branch `pagina`. Ela pede para não aparecer no Google.
 
-Em outro lugar: O servidor precisa devolver `index.html` para qualquer endereço do site, porque
+Em outro lugar, o servidor precisa devolver `index.html` para qualquer endereço do site, porque
 cada peça tem o seu. Na Netlify: arquivo `_redirects` com
 `/* /index.html 200`. Na Vercel: `rewrites` para `/index.html`.
 
 O letreiro MORA (`src/components/Logo.jsx`) foi contornado da parede da loja.
 Se houver o arquivo original do logotipo, use-o no lugar.
 
----
-
-## História: recuperação do preview
-
-Este projeto foi reconstruído a partir do source map público `static/js/bundle.js.map`
-do preview fornecido na conversa.
-
-### O que foi recuperado
-
-O source map continha `sourcesContent` para os arquivos do app, incluindo:
-
-- `src/App.js`
-- `src/components/CatalogView.js`
-- `src/components/ContatoView.js`
-- `src/components/HomeView.js`
-- `src/components/Layout.js`
-- `src/components/LookbookView.js`
-- `src/components/NovidadesView.js`
-- `src/components/ProductDetailView.js`
-- `src/components/SobreView.js`
-- `src/data/storeData.js`
-- `src/index.js`
-- CSS original embutido no source map do CSS Loader
-
-Os arquivos originais recuperados estão em `recovery/original-src/`.
-
-A raiz `src/` foi adaptada apenas o necessário para um scaffold Vite moderno
-(os arquivos JSX foram renomeados de `.js` para `.jsx`). O conteúdo funcional foi preservado.
-
-### Rodar localmente
-
-```bash
-npm install
-npm run dev
-```
-
-### Build
-
-```bash
-npm run build
-```
-
-O resultado vai para `dist/`.
-
-### Observações
-
-- As 9 imagens editoriais temporárias já foram preservadas localmente em `public/images/`; substitua por fotos reais/autorizadas da loja antes da publicação oficial.
-- O preview original tinha integrações/overlays específicos do ambiente Emergent. Eles não foram incluídos.
-- `canonical` não foi definido no scaffold reconstruído porque deve apontar para o domínio final.
-- Antes de produção, revise SEO, direitos de uso das imagens, links, dados comerciais e conteúdo demonstrativo.
-
-
-### Atualização: assets locais recuperados
-
-As 9 imagens editoriais/demonstrativas usadas pelo preview foram extraídas do HAR e agora estão em `public/images/`.
-O código executável em `src/` foi atualizado para usar esses arquivos locais; portanto, a reprodução visual do site não depende mais de Unsplash/Pexels em tempo de execução.
-
-O HAR original **não** está incluído neste repositório/ZIP por segurança. Guarde-o somente como backup privado.
-
-Consulte `recovery/assets-manifest.json` para o mapeamento e hashes SHA-256 dos arquivos recuperados.
-
-### Antes de publicar oficialmente
-
-1. Substitua as imagens demonstrativas por fotos reais/autorizadas da loja e dos produtos.
-2. Confirme o Instagram oficial e o horário de funcionamento.
-3. Defina o domínio final e troque o `canonical`.
-4. Crie um favicon/logo oficial.
-5. Rode `npm install`, `npm run build` e valide as rotas no deploy.
-6. Configure a hospedagem para fallback de SPA (`index.html`) nas rotas internas.
+Como este projeto foi recuperado de uma prévia antiga: [docs/historia.md](docs/historia.md).
