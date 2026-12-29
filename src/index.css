@@ -109,7 +109,7 @@
 
 /* Faixas na diagonal, como na placa da fachada. */
 .placa {
-  background: linear-gradient(118deg, #fff 0 9%, theme('colors.placa') 9% 58%, #cfdbf5 58% 76%, theme('colors.placa') 76%);
+  background: linear-gradient(118deg, #fff 0 9%, theme('colors.placa') 9% 58%, #cdeafa 58% 76%, theme('colors.placa') 76%);
 }
 
 @keyframes subir-porta {
