@@ -1,38 +1,81 @@
+/** Tudo o que muda na loja fica aqui: contato, textos e peças. */
 export const business = {
   name: 'Mora Modas Masculina',
   shortName: 'Mora Modas',
   phone: '(12) 98145-3977',
   whatsapp: '5512981453977',
-  address: 'R. Santo Ivo, 508 - Cidade Salvador, Jacareí - SP, 12312-190',
-  instagram: 'https://www.instagram.com/moramodamasculina/',
-  instagramHandle: '@moramodamasculina',
-  mapsRoute: 'https://www.google.com/maps/place/Mora+Modas+Masculina/@-23.3026753,-45.9318532,75m/data=!3m1!1e3!4m6!3m5!1s0x94cdcb61f1629669:0x755f22615d85950d!8m2!3d-23.3026876!4d-45.9318343!16s%2Fg%2F11k4201g2j!18m1!1e1?entry=ttu&g_ep=EgoyMDI2MDgyMy4wIKXMDSoASAFQAw%3D%3D',
-  openingHours: 'Consulte nosso horário atualizado pelo WhatsApp ou Google.',
+  street: 'R. Santo Ivo, 508',
+  district: 'Cidade Salvador, Jacareí - SP, 12312-190',
+  instagram: 'https://www.instagram.com/moramodasmasculina/',
+  instagramHandle: '@moramodasmasculina',
+  mapsRoute:
+    'https://www.google.com/maps/dir/?api=1&destination=' +
+    encodeURIComponent('Mora Modas Masculina, R. Santo Ivo, 508 - Cidade Salvador, Jacareí - SP, 12312-190'),
+  /** Horário da ficha da loja no Google, de domingo a sábado. `null` é dia fechado. */
+  hours: [
+    ['09:00', '13:00'],
+    ['09:00', '18:00'],
+    ['09:00', '18:00'],
+    ['09:00', '18:00'],
+    ['09:00', '18:00'],
+    ['09:00', '18:00'],
+    ['09:00', '17:00'],
+  ],
   googleRating: 5,
   googleReviews: 1,
   review: 'Atendimento excelente, preço justo, um lugar aconchegante, encontrei tudo que precisava.',
 };
 
-// Dados demonstrativos: substitua fotos e campos quando o catálogo real estiver disponível.
+/** Tamanhos que o cliente pode dizer que usa. Não é estoque: a loja confirma. */
+const LETTERS = ['P', 'M', 'G', 'GG', 'XG'];
+const NUMBERS = ['38', '40', '42', '44', '46', '48'];
+
+/** Categoria sem peça não aparece no site. */
 export const categories = [
-  { id: 'camisetas', name: 'Camisetas' }, { id: 'camisas', name: 'Camisas' },
-  { id: 'calcas', name: 'Calças' }, { id: 'bermudas', name: 'Bermudas' },
-  { id: 'conjuntos', name: 'Conjuntos' }, { id: 'acessorios', name: 'Acessórios' },
+  { id: 'camisas', name: 'Camisas', sizes: LETTERS },
+  { id: 'camisetas', name: 'Camisetas', sizes: LETTERS },
+  { id: 'bermudas', name: 'Bermudas', sizes: NUMBERS },
+  { id: 'calcas', name: 'Calças', sizes: NUMBERS },
+  { id: 'moletons', name: 'Moletons e jaquetas', sizes: LETTERS },
+  { id: 'intima', name: 'Moda íntima', sizes: LETTERS },
+  { id: 'acessorios', name: 'Acessórios', sizes: [] },
 ];
 
+/**
+ * Peças de exemplo, para mostrar o site funcionando. Boa parte das fotos é da
+ * própria loja; `sample: true` marca as de banco de imagens, que não são peças
+ * da loja. Troque pela foto da peça de verdade em `public/images/`.
+ *
+ * - `price`: em reais. `null` mostra "Consulte o valor".
+ * - `focus`: parte da foto que não pode ser cortada; `zoom` aproxima dela.
+ * - `layer`: onde a peça entra em "Monte o kit" (cima, baixo ou fim).
+ */
 export const products = [
-  { id: 'look-camisa-01', slug: 'camisa-editorial-01', name: 'Camisa editorial 01', category: 'camisas', description: 'Peça demonstrativa para apresentar a curadoria da loja.', price: null, sizes: [], colors: [], tags: ['novidade', 'camisa'], images: ['/images/produto-camisa-editorial-01.avif'], featured: true, new: true, active: true, demo: true },
-  { id: 'look-camiseta-01', slug: 'camiseta-editorial-01', name: 'Camiseta editorial 01', category: 'camisetas', description: 'Exemplo substituível por uma peça real do catálogo.', price: null, sizes: [], colors: [], tags: ['casual', 'camiseta'], images: ['/images/produto-camiseta-editorial-01.avif'], featured: true, new: true, active: true, demo: true },
-  { id: 'look-calca-01', slug: 'calca-editorial-01', name: 'Calça editorial 01', category: 'calcas', description: 'Imagem demonstrativa; confirme disponibilidade diretamente na loja.', price: null, sizes: [], colors: [], tags: ['calça', 'dia a dia'], images: ['/images/produto-calca-editorial-01.avif'], featured: true, new: false, active: true, demo: true },
-  { id: 'look-jaqueta-01', slug: 'jaqueta-editorial-01', name: 'Jaqueta editorial 01', category: 'conjuntos', description: 'Referência visual temporária para o lookbook da Mora.', price: null, sizes: [], colors: [], tags: ['look', 'novidade'], images: ['/images/produto-jaqueta-editorial-01.avif'], featured: true, new: true, active: true, demo: true },
+  { slug: 'camisa-azul-folhagem', name: 'Camisa azul de folhagem', category: 'camisas', layer: 'cima', photo: 'camisa-azul-folhagem.webp', alt: 'Camisa azul de manga curta com folhas brancas e laranja', focus: '50% 42%', price: null, new: true, featured: true },
+  { slug: 'camiseta-vermelha', name: 'Camiseta vermelha', category: 'camisetas', layer: 'cima', photo: 'camiseta-vermelha.webp', alt: 'Camiseta vermelha lisa no manequim', focus: '45% 30%', price: null, new: false, featured: false },
+  { slug: 'moletom-vinho', name: 'Moletom vinho com capuz', category: 'moletons', layer: 'cima', photo: 'moletom-vinho.webp', alt: 'Moletom vinho com capuz e bolso canguru', focus: '55% 62%', price: null, new: true, featured: true },
+  { slug: 'polo-off-white', name: 'Polo off-white', category: 'camisas', layer: 'cima', photo: 'polo-off-white.webp', alt: 'Camisa polo off-white no manequim', focus: '40% 50%', price: null, new: false, featured: false },
+  { slug: 'camisa-jeans', name: 'Camisa jeans', category: 'camisas', layer: 'cima', photo: 'camisa-jeans.webp', alt: 'Homem com camisa jeans clara', focus: '50% 28%', price: null, new: false, featured: false, sample: true },
+  { slug: 'camiseta-branca', name: 'Camiseta branca', category: 'camisetas', layer: 'cima', photo: 'produto-camiseta-editorial-01.avif', alt: 'Homem com camiseta branca lisa', focus: '50% 40%', price: null, new: false, featured: false, sample: true },
+  { slug: 'bermuda-bege', name: 'Bermuda bege', category: 'bermudas', layer: 'baixo', photo: 'bermuda-bege.webp', alt: 'Bermuda bege de sarja no manequim', focus: '50% 40%', price: null, new: true, featured: true },
+  { slug: 'samba-cancao-estampada', name: 'Samba-canção estampada', category: 'intima', photo: 'samba-cancao-estampada.webp', alt: 'Samba-canção azul com estampa de mosaico', focus: '50% 30%', price: null, new: true, featured: false },
+  { slug: 'calca-cargo-preta', name: 'Calça cargo preta', category: 'calcas', layer: 'baixo', photo: 'calca-cargo-preta.webp', alt: 'Calça cargo preta com cordão e bolsos laterais', focus: '50% 40%', price: null, new: true, featured: true },
+  { slug: 'bermuda-jeans', name: 'Bermuda jeans', category: 'bermudas', layer: 'baixo', photo: 'bermuda-jeans.webp', alt: 'Bermuda jeans azul com lavagem clara', focus: '55% 60%', price: null, new: false, featured: false },
+  { slug: 'calca-destroyed-cinza', name: 'Calça destroyed cinza', category: 'calcas', layer: 'baixo', photo: 'calca-destroyed-cinza.webp', alt: 'Calça jeans cinza com rasgos', focus: '45% 40%', price: null, new: false, featured: false },
+  { slug: 'calca-jeans-escura', name: 'Calça jeans escura', category: 'calcas', layer: 'baixo', photo: 'produto-calca-editorial-01.avif', alt: 'Calça jeans escura estendida', focus: '50% 20%', price: null, new: false, featured: false, sample: true },
+  { slug: 'camiseta-estampa-tropical', name: 'Camiseta preta estampada', category: 'camisetas', layer: 'cima', photo: 'camiseta-estampa-tropical.webp', alt: 'Camiseta preta com estampa tropical no peito', focus: '45% 30%', price: null, new: false, featured: false },
+  { slug: 'bolsa-transversal', name: 'Bolsa transversal', category: 'acessorios', layer: 'fim', photo: 'bolsa-transversal.webp', alt: 'Bolsa transversal cinza sobre camiseta vermelha', focus: '40% 40%', price: null, new: true, featured: false },
+  { slug: 'chinelo', name: 'Chinelo de dedo', category: 'acessorios', layer: 'fim', photo: 'chinelos.webp', alt: 'Chinelos de várias cores pendurados', focus: '60% 25%', price: null, new: false, featured: false },
 ];
 
-export const looks = [
-  { id: 'casual', title: 'Casual', context: 'Para o dia a dia', description: 'Uma inspiração leve para vestir sua rotina do seu jeito.', image: '/images/look-casual.avif' },
-  { id: 'noite', title: 'Noite', context: 'Presença sem esforço', description: 'Composições demonstrativas para encontros e ocasiões especiais.', image: '/images/look-noite.avif' },
-  { id: 'fim-de-semana', title: 'Fim de semana', context: 'Mais do seu jeito', description: 'Ideias visuais para descobrir novas possibilidades na loja.', image: '/images/look-fim-de-semana.avif' },
-];
-
-export const getProductBySlug = (slug) => products.find((product) => product.slug === slug && product.active);
-export const whatsappUrl = (message) => `https://wa.me/${business.whatsapp}?text=${encodeURIComponent(message)}`;
-export const productMessage = (product) => `Olá! Vi a peça ${product.name} no site da Mora Modas Masculina e gostaria de saber mais sobre preço, tamanho, cores e disponibilidade.`;
+const base = (import.meta.env?.BASE_URL ?? '/').replace(/\/$/, '');
+export const imageUrl = (file) => `${base}/images/${file}`;
+export const categoryOf = (product) => categories.find((c) => c.id === product.category);
+export const usedCategories = categories.filter((c) => products.some((p) => p.category === c.id));
+export const findProduct = (slug) => products.find((p) => p.slug === slug);
+export const priceLabel = (product) =>
+  product.price == null
+    ? 'Consulte o valor'
+    : product.price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+export const whatsappUrl = (message) =>
+  `https://wa.me/${business.whatsapp}?text=${encodeURIComponent(message)}`;

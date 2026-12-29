@@ -1,13 +1,303 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap');
+@font-face {
+  font-family: 'Archivo';
+  src: url('/fontes/archivo.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-:root { --ink:#0f0f0f; --graphite:#262626; --sand:#d4c5b9; --paper:#f7f5f0; --line:#3a3a3a; --radius:0px; }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin:0; background:var(--ink); color:var(--paper); font-family:'DM Sans', sans-serif; -webkit-font-smoothing:antialiased; }
-button, a, input, select { font:inherit; }
-button, a { transition: color .25s ease, background-color .25s ease, border-color .25s ease, transform .25s ease, opacity .25s ease; }
-button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline:2px solid var(--sand); outline-offset:3px; }
-::selection { background:var(--sand); color:var(--ink); }
-.font-serif { font-family:'Playfair Display', serif; }
+
+@layer base {
+  :root {
+    --firme: cubic-bezier(0.2, 0.75, 0.2, 1);
+    --margem: clamp(1.25rem, 4vw, 3.5rem);
+  }
+
+  html {
+    scrollbar-gutter: stable;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  body {
+    @apply bg-fundo text-tinta antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+
+  h1,
+  h2,
+  .larga {
+    font-weight: 800;
+    font-stretch: 125%;
+    letter-spacing: -0.035em;
+    line-height: 0.95;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid theme('colors.marinho');
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .pagina {
+    @apply mx-auto w-full max-w-pagina;
+    padding-inline: var(--margem);
+  }
+
+  .botao {
+    @apply inline-flex min-h-[3.25rem] items-center justify-center gap-2.5 px-7 text-center text-base font-semibold leading-tight;
+    transition:
+      background-color 0.18s,
+      color 0.18s,
+      border-color 0.18s,
+      transform 0.18s;
+  }
+
+  .botao:active {
+    transform: translateY(2px);
+  }
+
+  .botao-tinta {
+    @apply bg-tinta text-white hover:bg-marinho;
+  }
+
+  .botao-linha {
+    @apply border-2 border-tinta hover:bg-tinta hover:text-white;
+  }
+
+  .botao-whats {
+    @apply bg-whats text-white hover:brightness-110;
+  }
+
+  .elo {
+    @apply inline-flex min-h-[2.75rem] items-center underline-offset-[6px] hover:underline;
+    text-decoration-thickness: 2px;
+  }
+
+  .rolar {
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .rolar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ---------- Porta de aço ---------- */
+
+.lamina {
+  --lamina: 3.25rem;
+  background-color: #26272c;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 0.05) 0 1px,
+    rgb(255 255 255 / 0) 1px calc(var(--lamina) - 4px),
+    rgb(0 0 0 / 0.42) calc(var(--lamina) - 4px) var(--lamina)
+  );
+}
+
+/* Faixas na diagonal, como na placa da fachada. */
+.placa {
+  background: linear-gradient(118deg, #fff 0 9%, theme('colors.placa') 9% 58%, #cfdbf5 58% 76%, theme('colors.placa') 76%);
+}
+
+@keyframes subir-porta {
+  12% {
+    transform: translateY(0.6rem);
+  }
+  to {
+    transform: translateY(-101%);
+  }
+}
+
+.porta {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  border-bottom: 1.1rem solid #0f0f12;
+  animation: subir-porta 1s 0.15s cubic-bezier(0.65, 0, 0.2, 1) both;
+}
+
+/* ---------- Janelas: abrem como a porta ---------- */
+
+dialog.janela {
+  position: fixed;
+  margin: 0;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  padding: 0;
+  background: #fff;
+  color: theme('colors.tinta');
+  clip-path: inset(0 0 100% 0);
+  transition:
+    clip-path 0.42s var(--firme),
+    overlay 0.42s allow-discrete,
+    display 0.42s allow-discrete;
+}
+
+dialog.janela[open] {
+  clip-path: inset(0);
+}
+
+@starting-style {
+  dialog.janela[open] {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+dialog.janela::backdrop {
+  background: rgb(20 24 29 / 0);
+  transition:
+    background 0.3s,
+    overlay 0.42s allow-discrete,
+    display 0.42s allow-discrete;
+}
+
+dialog.janela[open]::backdrop {
+  background: rgb(20 24 29 / 0.6);
+}
+
+@starting-style {
+  dialog.janela[open]::backdrop {
+    background: rgb(20 24 29 / 0);
+  }
+}
+
+.janela-lado {
+  inset: 0 0 0 auto;
+  width: min(28rem, 100vw);
+  height: 100dvh;
+}
+
+.janela-cheia {
+  inset: 0 0 auto;
+  width: 100%;
+  max-height: 100dvh;
+  overflow-y: auto;
+}
+
+.janela-meio {
+  inset: auto 0 0;
+  width: 100%;
+  max-height: 92dvh;
+  overflow-y: auto;
+}
+
+@media (min-width: 48rem) {
+  .janela-meio {
+    inset: 0;
+    margin: auto;
+    width: 32rem;
+    height: fit-content;
+  }
+}
+
+/* ---------- Respostas aos toques ---------- */
+
+@keyframes carimbo {
+  from {
+    transform: scale(1.7);
+  }
+}
+
+.carimbo {
+  animation: carimbo 0.28s var(--firme);
+}
+
+@keyframes negar {
+  25% {
+    transform: translateX(-6px);
+  }
+  75% {
+    transform: translateX(6px);
+  }
+}
+
+.negar {
+  animation: negar 0.16s 2;
+}
+
+@keyframes chegar {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+}
+
+.chegar {
+  animation: chegar 0.28s var(--firme);
+}
+
+@keyframes trocar-frente {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes trocar-tras {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+.trocar-frente {
+  animation: trocar-frente 0.42s var(--firme);
+}
+
+.trocar-tras {
+  animation: trocar-tras 0.42s var(--firme);
+}
+
+/* ---------- Troca de página ---------- */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.22s;
+}
+
+::view-transition-group(peca) {
+  animation-duration: 0.42s;
+  animation-timing-function: var(--firme);
+}
+
+::view-transition-old(peca),
+::view-transition-new(peca) {
+  height: 100%;
+  object-fit: cover;
+}
+
+::view-transition-group(topo) {
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .porta {
+    display: none;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
