@@ -4,14 +4,12 @@
 
 ![Passeio pelo site no computador](docs/imagens/computador.gif)
 
-<table>
-  <tr>
-    <td><img src="docs/imagens/celular.gif" width="230" alt="Passeio pelo site no celular"></td>
-    <td><img src="docs/imagens/celular-inicio.jpg" width="230" alt="Início, no celular"></td>
-    <td><img src="docs/imagens/celular-peca.jpg" width="230" alt="Uma peça, no celular"></td>
-    <td><img src="docs/imagens/celular-kit.jpg" width="230" alt="Monte o kit, no celular"></td>
-  </tr>
-</table>
+<p align="center">
+  <img src="docs/imagens/celular.gif" width="140" align="top" alt="Passeio pelo site no celular">
+  <img src="docs/imagens/celular-inicio.jpg" width="140" align="top" alt="Início, no celular">
+  <img src="docs/imagens/celular-peca.jpg" width="140" align="top" alt="Uma peça, no celular">
+  <img src="docs/imagens/celular-kit.jpg" width="140" align="top" alt="Monte o kit, no celular">
+</p>
 
 <details>
 <summary>Mais telas no computador</summary>
@@ -35,19 +33,18 @@ para o WhatsApp da loja. Não há pagamento no site.
 
 ```bash
 npm install
-npm run dev      # abre o site no computador
-npm test         # confere sacola, busca, horário e leitura do estoque
-npm run build    # gera a versão para publicar em dist/
+npm run dev
 ```
+
+`npm run dev` abre o site no computador. `npm test` confere sacola, busca, horário
+e leitura do estoque. `npm run build` gera a versão para publicar em `dist/`.
 
 ## De onde vêm as peças
 
-O site tem dois modos, e a escolha é uma variável só.
+O site tem dois modos, e quem escolhe é a variável `VITE_MORA_URL`:
 
-| `VITE_MORA_URL` | O que aparece |
-|---|---|
-| Vazia, como hoje | As peças de exemplo de `src/data/storeData.js` |
-| Endereço da vitrine da loja no Mora Core | As peças do estoque da loja |
+- **Vazia, como hoje:** aparecem as peças de exemplo de `src/data/storeData.js`.
+- **Com o endereço da vitrine da loja no Mora Core:** aparecem as peças do estoque da loja.
 
 Para ligar, copie `.env.example` para `.env.local`, preencha o endereço e rode
 de novo. O endereço é público, não é senha.
