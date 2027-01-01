@@ -27,6 +27,24 @@ const rank = (size) => {
   return letter === -1 ? 100 + (Number.parseFloat(size) || 0) : letter;
 };
 
+/** Medidas que o Mora conhece, na ordem da tabela. */
+const MEASURES = { bust: 'Busto', waist: 'Cintura', hip: 'Quadril', length: 'Comprimento', sleeve: 'Manga', shoulder: 'Ombro', inseam: 'Entrepernas', foot: 'Pé' };
+
+/** O Mora guarda milímetros; a página mostra centímetros. Ficha que não deu para ler some sem levar a peça. */
+function sizeTable(sheet) {
+  try {
+    const used = Object.keys(MEASURES).filter((m) => sheet.measures.some((row) => row.values[m] > 0));
+    if (!used.length) return undefined;
+    return {
+      body: sheet.measuresOf === 'body',
+      columns: used.map((m) => MEASURES[m]),
+      rows: sheet.measures.map(({ size, values }) => ({ size, cells: used.map((m) => (values[m] > 0 ? (values[m] / 10).toLocaleString('pt-BR') : '')) })),
+    };
+  } catch {
+    return undefined;
+  }
+}
+
 function toProduct(piece, base) {
   const open = piece.options.filter((o) => o.available);
   if (!open.length || !piece.images.length) return null;
@@ -40,6 +58,12 @@ function toProduct(piece, base) {
     .map((o) => label(o.attributes))
     .filter(Boolean);
   const category = piece.category || 'Outras peças';
+  const shot = (image) => ({ photo: `${base}/foto/${image.id}?w=800`, alt: image.alt || piece.name, color: image.color || '' });
+  // Cada botão abre a foto da cor dele, quando a loja disse qual é.
+  const shots = open.flatMap((o) => {
+    const image = piece.images.find((i) => i.color && i.color === o.attributes.cor);
+    return image ? [[label(o.attributes), shot(image)]] : [];
+  });
   return {
     slug: piece.slug,
     name: piece.name,
@@ -47,8 +71,10 @@ function toProduct(piece, base) {
     category: slug(category),
     categoryName: category,
     layer: LAYERS.find(([, words]) => words.test(slug(category)))?.[0],
-    photo: `${base}/foto/${piece.images[0].id}?w=800`,
-    alt: piece.images[0].alt || piece.name,
+    ...shot(piece.images[0]),
+    shots: Object.fromEntries(shots),
+    composition: typeof piece.sheet?.composition === 'string' ? piece.sheet.composition : '',
+    sizeTable: sizeTable(piece.sheet),
     focus: '50% 30%',
     price: Math.min(...prices),
     priceVaries: new Set(prices).size > 1,

@@ -7,6 +7,7 @@ import { Link } from '../lib/router';
 import { Photo } from '../components/Photo';
 import { ProductCard } from '../components/ProductCard';
 import { SizeChoice } from '../components/SizeChoice';
+import { SizeTable } from '../components/SizeTable';
 import { sizeNote } from '../components/SizeDialog';
 
 /** Para um kit, o que falta vale mais do que outra peça igual. */
@@ -27,6 +28,7 @@ export function ProductPage({ product }) {
   const category = categoryOf(product);
   const sizes = sizesOf(product);
   const asks = sizes.length > 0;
+  const shown = { ...product, ...product.shots?.[size] };
 
   const put = () => {
     if (asks && !size) {
@@ -40,15 +42,21 @@ export function ProductPage({ product }) {
   return (
     <>
       <div className="grid lg:grid-cols-[1.25fr_1fr]">
-        <Photo ref={photo} product={product} eager data-foto-da-peca viewName="peca" className="aspect-[4/5] lg:aspect-auto lg:h-[calc(100svh-5rem)] lg:min-h-[36rem]" />
+        <Photo ref={photo} product={shown} eager data-foto-da-peca viewName="peca" className="aspect-[4/5] lg:aspect-auto lg:h-[calc(100svh-5rem)] lg:min-h-[36rem]" />
         <div className="flex flex-col justify-center px-[var(--margem)] py-8 lg:px-14">
           <Link to={`/masculino?tipo=${category.id}`} className="elo gap-2 self-start text-cinza">
             <ArrowLeft size={18} aria-hidden="true" />
             {category.name}
           </Link>
           <h1 className="mt-3 text-[clamp(2.1rem,10vw,3.75rem)]">{product.name}</h1>
+          {shown.color ? <p className="mt-3 text-[0.9375rem] text-cinza">Cor nesta foto: {shown.color}</p> : null}
           <p className="mt-5 text-2xl font-semibold">{priceLabel(product)}</p>
           {product.description ? <p className="mt-5 max-w-md">{product.description}</p> : null}
+          {product.composition ? (
+            <p className="mt-3 max-w-md">
+              <span className="font-semibold">Composição</span> {product.composition}
+            </p>
+          ) : null}
           {asks ? (
             <div className="mt-8">
               <SizeChoice key={tries} legend="Qual é o seu tamanho?" sizes={sizes} value={size} onChange={setSize} wrong={tries > 0 && !size} />
@@ -68,6 +76,7 @@ export function ProductPage({ product }) {
               Perguntar sobre esta peça
             </a>
           </div>
+          {product.sizeTable ? <SizeTable table={product.sizeTable} /> : null}
           <p className="mt-8 max-w-md text-[0.9375rem] text-cinza">{product.sample ? 'Foto ilustrativa de banco de imagens. ' : ''}{connected ? stockNote : 'Site em demonstração: a loja confirma se ainda tem a peça.'}</p>
         </div>
       </div>
